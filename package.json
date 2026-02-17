@@ -1,0 +1,27 @@
+{
+  "name": "nats-jetstream-demo",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "./run.sh",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f nats",
+    "producer": "bun run webhook-producer.ts",
+    "checker": "bun run checker.ts",
+    "downloader": "bun run downloader.ts",
+    "s3-uploader": "bun run s3-uploader.ts",
+    "fireflies": "bun run fireflies-processor.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@nats-io/jetstream": "^3.3.1",
+    "@nats-io/transport-node": "^3.3.1"
+  }
+}

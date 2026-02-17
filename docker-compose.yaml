@@ -1,0 +1,13 @@
+services:
+  nats:
+    image: nats:latest
+    container_name: nats
+    ports:
+      - "4222:4222"
+      - "8222:8222" # monitoring
+    command: "-js -m 8222"
+    volumes:
+      - nats_data:/data
+
+volumes:
+  nats_data:
